@@ -3,6 +3,13 @@ import numpy as np
 import plotly.express as px
 import streamlit as st
 
+APP_PASSWORD = st.secrets["APP_PASSWORD"]
+
+password = st.text_input("請輸入存取密碼", type="password")
+
+if password != APP_PASSWORD:
+    st.stop()
+
 st.set_page_config(page_title="象限散點圖", layout="wide")
 
 # ====== 黑色主題（主頁 + 側欄）======
